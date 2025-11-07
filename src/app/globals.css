@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
+/* Figma design tokens mapped to CSS variables */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Base surfaces and text */
+  --bg-1: #ffffff; /* Background/BG1 */
+  --bg-2: #f9f9fa; /* Background/BG2 */
+  --bg-4: #edeefc; /* Background/BG4 */
+  --bg-5: #e6f1fd; /* Background/BG5 */
+  --brand: #000000; /* Primary/Brand */
+  --text-100: #000000; /* Black/100% */
+  --text-80: #000000cc; /* Black/80% approximated */
+  --text-40: #00000066; /* Black/40% */
+  --text-20: #00000033; /* Black/20% */
+  --text-10: #0000001a; /* Black/10% */
+
+  /* Accent palette */
+  --accent-blue: #7dbbff; /* Secondary/Blue */
+  --accent-purple: #b899eb; /* Secondary/Purple */
+  --accent-green: #71dd8c; /* Secondary/Green */
+  --accent-cyan: #a0bce8; /* Secondary/Cyan */
+  --accent-mint: #6be6d3; /* Secondary/Mint */
+
+  /* Soft tints for cards (approx 12% alpha) */
+  --tint-blue: #7dbbff1f;
+  --tint-purple: #b899eb1f;
+  --tint-green: #71dd8c1f;
+  --tint-cyan: #a0bce81f;
+
+  /* Radius */
+  --radius-8: 8px; /* Radius/8 */
+
+  /* App background + foreground (semantic) */
+  --background: var(--bg-2);
+  --foreground: var(--text-100);
 }
 
 @theme inline {
+  /* Colors */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--bg-1);
+  --color-muted: var(--text-40);
+  --color-border: var(--text-10);
+  --color-brand: var(--brand);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-purple: var(--accent-purple);
+  --color-accent-green: var(--accent-green);
+  --color-accent-cyan: var(--accent-cyan);
+  --color-accent-mint: var(--accent-mint);
+
+  /* Tints */
+  --color-tint-blue: var(--tint-blue);
+  --color-tint-purple: var(--tint-purple);
+  --color-tint-green: var(--tint-green);
+  --color-tint-cyan: var(--tint-cyan);
+
+  /* Radii */
+  --radius-md: var(--radius-8);
+
+  /* Fonts */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
+    /* Keep brand black; lift surfaces for dark mode */
     --background: #0a0a0a;
     --foreground: #ededed;
+    --bg-1: #111113;
+    --bg-2: #0a0a0a;
+    --color-border: #ffffff26;
+    --color-muted: #ffffff66;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
 }
